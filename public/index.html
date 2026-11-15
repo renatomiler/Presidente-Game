@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Presidente</title>
+  <meta name="description" content="Presidente — o jogo de cartas. Jogue contra o computador (offline) ou com amigos.">
+  <meta name="theme-color" content="#0b2a1c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Presidente">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Símbolos dos naipes (SVG, sem fontes externas, sem emoji) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="s-0" viewBox="0 0 100 100"><circle cx="50" cy="27" r="20"/><circle cx="27" cy="58" r="20"/><circle cx="73" cy="58" r="20"/><circle cx="50" cy="52" r="12"/><path d="M45 52h10c0 18 4 31 13 42H32c9-11 13-24 13-42z"/></symbol>
+      <symbol id="s-1" viewBox="0 0 100 100"><path d="M50 4 86 50 50 96 14 50z"/></symbol>
+      <symbol id="s-2" viewBox="0 0 100 100"><path d="M50 90C22 68 6 52 6 32 6 17 17 7 30 7c9 0 16 5 20 13 4-8 11-13 20-13 13 0 24 10 24 25 0 20-16 36-44 58z"/></symbol>
+      <symbol id="s-3" viewBox="0 0 100 100"><path d="M50 5C36 25 8 39 8 60c0 13 10 22 22 22 8 0 14-4 18-10-1 10-5 17-12 24h28c-7-7-11-14-12-24 4 6 10 10 18 10 12 0 22-9 22-22C92 39 64 25 50 5z"/></symbol>
+      <symbol id="i-crown" viewBox="0 0 100 100"><path d="M10 78 4 28l26 22L50 14l20 36 26-22-6 50z" /><rect x="10" y="82" width="80" height="10" rx="3"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-score" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+    <!-- ================= TELA INICIAL ================= -->
+    <section id="home" class="screen active" aria-label="Tela inicial">
+      <div class="home-inner">
+        <div class="logo">
+          <svg class="logo-crown"><use href="#i-crown"/></svg>
+          <h1>PRESIDENTE</h1>
+          <div class="logo-sub">o jogo de cartas</div>
+          <div class="logo-suits"><svg><use href="#s-3"/></svg><svg class="red"><use href="#s-2"/></svg><svg><use href="#s-0"/></svg><svg class="red"><use href="#s-1"/></svg></div>
+        </div>
+        <nav class="menu">
+          <button class="btn btn-gold btn-xl" id="btn-quick">JOGAR AGORA</button>
+          <button class="btn btn-xl" id="btn-continue" hidden>CONTINUAR PARTIDA</button>
+          <button class="btn" id="btn-custom">PARTIDA PERSONALIZADA</button>
+          <button class="btn" id="btn-friends">JOGAR COM AMIGOS</button>
+          <div class="menu-row">
+            <button class="btn btn-sm" id="btn-howto">COMO JOGAR</button>
+            <button class="btn btn-sm" id="btn-stats">ESTATÍSTICAS</button>
+          </div>
+          <button class="btn btn-sm" id="btn-settings">CONFIGURAÇÕES</button>
+        </nav>
+        <div class="home-foot">
+          <button class="link" id="btn-install" hidden>Instalar na Tela de Início</button>
+          <span id="offline-badge" class="badge" hidden>✓ Disponível offline</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTIDA PERSONALIZADA ================= -->
+    <section id="setup" class="screen" aria-label="Partida personalizada">
+      <header class="bar"><button class="back" data-back>‹ Voltar</button><h2>Partida personalizada</h2></header>
+      <div class="scroll"><form id="setup-form" class="form" onsubmit="return false">
+        <label class="field"><span>Participantes (incluindo você)</span>
+          <div class="seg" data-name="players"><button value="3">3</button><button value="4">4</button><button value="5">5</button><button value="6">6</button></div></label>
+        <label class="field"><span>Dificuldade</span>
+          <div class="seg" data-name="difficulty"><button value="facil">Fácil</button><button value="normal">Normal</button><button value="dificil">Difícil</button></div></label>
+        <label class="field"><span>Rodadas</span>
+          <div class="seg" data-name="rounds"><button value="1">1</button><button value="3">3</button><button value="5">5</button><button value="10">10</button><button value="0">Contínua</button></div></label>
+        <label class="field"><span>Velocidade das animações</span>
+          <div class="seg" data-name="speed"><button value="lenta">Lenta</button><button value="normal">Normal</button><button value="rapida">Rápida</button></div></label>
+        <label class="toggle"><input type="checkbox" name="sound"><span>Sons</span></label>
+        <h3>Regras alternativas</h3>
+        <label class="toggle"><input type="checkbox" name="revolution"><span>Revolução <small>Uma quadra inverte a força das cartas; outra quadra restaura.</small></span></label>
+        <label class="toggle"><input type="checkbox" name="quadClear"><span>Quadra limpa <small>Uma quadra encerra a sequência imediatamente.</small></span></label>
+        <button class="btn btn-gold btn-xl" id="btn-start-custom">INICIAR PARTIDA</button>
+      </form></div>
+    </section>
+
+    <!-- ================= JOGO ================= -->
+    <section id="game" class="screen" aria-label="Mesa">
+      <div class="g-top">
+        <button class="icon-btn" id="btn-menu" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+        <div class="g-info"><span id="g-round"></span><span id="g-rev" class="rev-chip" hidden>REVOLUÇÃO</span><span id="g-net" class="net-chip" hidden></span></div>
+        <button class="icon-btn" id="btn-score" aria-label="Placar"><svg><use href="#i-score"/></svg></button>
+        <button class="icon-btn" id="btn-sound" aria-label="Som"><svg><use href="#i-sound"/></svg></button>
+      </div>
+      <div class="g-opps" id="opps"></div>
+      <div class="g-table" id="table">
+        <div class="table-ring"></div>
+        <div class="pile" id="pile"></div>
+        <div class="table-label" id="table-label"></div>
+      </div>
+      <div class="g-status"><div id="status" class="status" aria-live="polite"></div><div id="reason" class="reason"></div></div>
+      <div class="g-hand">
+        <div class="me" id="me"></div>
+        <div class="hand" id="hand" role="listbox" aria-multiselectable="true" aria-label="Sua mão"></div>
+      </div>
+      <div class="g-actions">
+        <button class="icon-btn sm" id="btn-sort" aria-label="Ordenar cartas"><svg><use href="#i-sort"/></svg><span id="sort-label">↑</span></button>
+        <button class="icon-btn sm" id="btn-hint" aria-label="Dica"><svg><use href="#i-hint"/></svg></button>
+        <button class="btn btn-pass" id="btn-pass">PASSAR</button>
+        <button class="btn btn-gold btn-play" id="btn-play">JOGAR</button>
+      </div>
+    </section>
+
+    <!-- ================= COMO JOGAR ================= -->
+    <section id="howto" class="screen" aria-label="Como jogar">
+      <header class="bar"><button class="back" data-back>‹ Voltar</button><h2>Como jogar</h2></header>
+      <div class="scroll prose">
+        <h3>Objetivo</h3>
+        <p>Livre-se de todas as suas cartas antes dos outros. Quem termina primeiro vira <b>Presidente</b>.</p>
+        <h3>Cartas</h3>
+        <p>Baralho de 52 cartas, sem curingas, distribuído inteiro (as mãos diferem em no máximo uma carta). Força crescente:</p>
+        <p class="order">3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · J · Q · K · A · <b>2</b></p>
+        <p>O naipe não importa. O <b>2</b> é a carta mais forte.</p>
+        <h3>Jogadas</h3>
+        <ul>
+          <li>Jogue uma carta, um par, uma trinca ou uma quadra do <b>mesmo valor</b>. Sequências não valem.</li>
+          <li>Para superar a mesa, jogue a <b>mesma quantidade</b> de cartas com valor <b>maior</b>.</li>
+          <li>Você pode <b>passar</b> mesmo tendo jogada. Quem passa fica fora até a mesa ser limpa.</li>
+          <li>Quando todos os outros passam, a mesa é limpa e quem fez o último descarte começa uma nova sequência (se já terminou, começa o próximo com cartas).</li>
+          <li>Na 1ª rodada, quem tem o <b>3♣</b> começa e precisa incluí-lo no primeiro lance. Nas seguintes, o último colocado começa depois das trocas.</li>
+        </ul>
+        <h3>Classificação</h3>
+        <p>Com 4 jogadores: 1º Presidente, 2º Vice-Presidente, 3º Vice-Último, 4º Último Colocado. Com 5 ou 6, as posições do meio são Cidadãos. Com 3: Presidente, Cidadão e Último.</p>
+        <h3>Trocas na rodada seguinte</h3>
+        <ul>
+          <li>O Último entrega as <b>2 melhores</b> cartas ao Presidente, que escolhe <b>2</b> cartas para devolver.</li>
+          <li>O Vice-Último entrega a <b>melhor</b> carta ao Vice-Presidente, que escolhe <b>1</b> para devolver (a partir de 4 jogadores).</li>
+          <li>Com 3 jogadores só há a troca Presidente ↔ Último. As trocas são simultâneas: ninguém escolhe já vendo o que vai receber.</li>
+        </ul>
+        <h3>Pontuação</h3>
+        <p>A cada rodada, o 1º recebe <b>N−1</b> pontos, o 2º <b>N−2</b>… e o último <b>0</b> (N = participantes). Vence a partida quem somar mais pontos. Desempate: mais vezes como Presidente; persistindo, melhor posição na última rodada. Na partida contínua, use “Encerrar partida” ao fim de uma rodada para apurar o vencedor.</p>
+        <h3>Regras alternativas (opcionais e independentes)</h3>
+        <ul>
+          <li><b>Revolução:</b> jogar uma quadra inverte a força (3 vira a mais forte, 2 a mais fraca). Outra quadra restaura a ordem normal. A ordem volta ao normal em cada nova rodada.</li>
+          <li><b>Quadra limpa:</b> uma quadra encerra a sequência na hora; quem a jogou começa a próxima.</li>
+        </ul>
+        <h3>Controles</h3>
+        <ul>
+          <li>Toque numa carta para selecionar; toque de novo para desmarcar. Arraste a mão para os lados quando houver muitas cartas.</li>
+          <li><b>JOGAR</b> só fica ativo com uma seleção válida — o motivo aparece acima das cartas.</li>
+          <li>Botões: ordenar a mão e dica (sugestão de jogada).</li>
+        </ul>
+        <h3>Instalar no iPhone</h3>
+        <ol>
+          <li>Abra o jogo no <b>Safari</b>.</li>
+          <li>Toque em <b>Compartilhar</b> (quadrado com seta para cima).</li>
+          <li>Escolha <b>Adicionar à Tela de Início</b> e confirme.</li>
+        </ol>
+        <p>O ícone abre o jogo em tela inteira, sem barras do Safari. Depois do primeiro carregamento completo, o modo solo funciona sem internet. A rotação segue a sua escolha no iPhone (vertical ou horizontal).</p>
+      </div>
+    </section>
+
+    <!-- ================= CONFIGURAÇÕES ================= -->
+    <section id="settings" class="screen" aria-label="Configurações">
+      <header class="bar"><button class="back" data-back>‹ Voltar</button><h2>Configurações</h2></header>
+      <div class="scroll"><form id="settings-form" class="form" onsubmit="return false">
+        <label class="field"><span>Seu nome</span><input name="name" maxlength="16" autocomplete="nickname"></label>
+        <label class="field"><span>Seu avatar</span><div class="avatar-pick" id="avatar-pick"></div></label>
+        <label class="toggle"><input type="checkbox" name="sound"><span>Sons</span></label>
+        <label class="toggle" id="vib-row"><input type="checkbox" name="vibration"><span>Vibração <small id="vib-note"></small></span></label>
+        <label class="toggle"><input type="checkbox" name="autoPass"><span>Passar automaticamente <small>Somente quando você não tiver nenhuma jogada possível.</small></span></label>
+        <label class="field"><span>Velocidade das animações</span>
+          <div class="seg" data-name="speed"><button value="lenta">Lenta</button><button value="normal">Normal</button><button value="rapida">Rápida</button></div></label>
+        <label class="field"><span>Dificuldade padrão</span>
+          <div class="seg" data-name="difficulty"><button value="facil">Fácil</button><button value="normal">Normal</button><button value="dificil">Difícil</button></div></label>
+        <label class="field"><span>Rodadas no “Jogar agora”</span>
+          <div class="seg" data-name="rounds"><button value="1">1</button><button value="3">3</button><button value="5">5</button><button value="10">10</button><button value="0">Contínua</button></div></label>
+        <h3>Regras alternativas</h3>
+        <label class="toggle"><input type="checkbox" name="revolution"><span>Revolução</span></label>
+        <label class="toggle"><input type="checkbox" name="quadClear"><span>Quadra limpa</span></label>
+        <h3>Tela</h3>
+        <div id="fs-row"></div>
+        <h3>Aplicativo</h3>
+        <p class="note" id="offline-status">Verificando modo offline…</p>
+        <button class="btn btn-sm" id="btn-install-2">Como instalar</button>
+        <button class="btn btn-sm btn-danger" id="btn-reset-stats">Apagar estatísticas</button>
+        <p class="note small">Versão <span id="app-version"></span> · sem anúncios · seus dados ficam só neste aparelho.</p>
+      </form></div>
+    </section>
+
+    <!-- ================= ESTATÍSTICAS ================= -->
+    <section id="stats" class="screen" aria-label="Estatísticas">
+      <header class="bar"><button class="back" data-back>‹ Voltar</button><h2>Estatísticas</h2></header>
+      <div class="scroll" id="stats-body"></div>
+    </section>
+
+    <!-- ================= AMIGOS ================= -->
+    <section id="friends" class="screen" aria-label="Jogar com amigos">
+      <header class="bar"><button class="back" data-back>‹ Voltar</button><h2>Jogar com amigos</h2></header>
+      <div class="scroll"><div class="form">
+        <p class="note" id="mp-status">Verificando servidor de salas…</p>
+        <div id="mp-forms" hidden>
+          <label class="field"><span>Seu nome</span><input id="mp-name" maxlength="16" autocomplete="nickname"></label>
+          <div id="mp-resume" hidden></div>
+          <div class="card-box">
+            <h3>Entrar numa sala</h3>
+            <div class="row"><input id="mp-code" placeholder="CÓDIGO" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" class="code-input"><button class="btn btn-gold" id="btn-join">ENTRAR</button></div>
+          </div>
+          <div class="card-box">
+            <h3>Criar sala privada</h3>
+            <label class="field"><span>Lugares na mesa (humanos + computadores)</span>
+              <div class="seg" id="mp-size"><button value="3">3</button><button value="4">4</button><button value="5">5</button><button value="6">6</button></div></label>
+            <label class="field"><span>Dificuldade dos computadores</span>
+              <div class="seg" id="mp-diff"><button value="facil">Fácil</button><button value="normal">Normal</button><button value="dificil">Difícil</button></div></label>
+            <label class="field"><span>Rodadas</span>
+              <div class="seg" id="mp-rounds"><button value="3">3</button><button value="5">5</button><button value="10">10</button><button value="0">Contínua</button></div></label>
+            <label class="toggle"><input type="checkbox" id="mp-rev"><span>Revolução</span></label>
+            <label class="toggle"><input type="checkbox" id="mp-quad"><span>Quadra limpa</span></label>
+            <button class="btn btn-gold btn-xl" id="btn-create">CRIAR SALA</button>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ================= SALA DE ESPERA ================= -->
+    <section id="lobby" class="screen" aria-label="Sala de espera">
+      <header class="bar"><button class="back" id="btn-leave-lobby">‹ Sair</button><h2>Sala de espera</h2></header>
+      <div class="scroll"><div class="form">
+        <div class="room-code"><small>Código da sala</small><b id="lobby-code"></b></div>
+        <div class="row share-row">
+          <button class="btn btn-whats" id="btn-wa">WhatsApp</button>
+          <button class="btn btn-sm" id="btn-share"><svg class="ico"><use href="#i-share"/></svg> Compartilhar</button>
+          <button class="btn btn-sm" id="btn-copy">Copiar link</button>
+        </div>
+        <div id="lobby-size-box"><label class="field"><span>Lugares na mesa</span><div class="seg" id="lobby-size"><button value="3">3</button><button value="4">4</button><button value="5">5</button><button value="6">6</button></div></label></div>
+        <ul class="seats" id="lobby-seats"></ul>
+        <p class="note" id="lobby-info"></p>
+        <button class="btn btn-gold btn-xl" id="btn-start-room">INICIAR PARTIDA</button>
+        <p class="note small">Política de conexão: se alguém cair, tem 20 s para voltar; depois o computador joga no lugar dele até a reconexão (o lugar continua reservado). Sem resposta por 60 s na sua vez, o computador faz a jogada por você.</p>
+      </div></div>
+    </section>
+  </div>
+
+  <div id="modal" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true"><div id="modal-body"></div></div></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="banner" class="banner" hidden></div>
+
+  <noscript><p style="color:#fff;padding:2em">Ative o JavaScript para jogar.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

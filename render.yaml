@@ -1,0 +1,9 @@
+# Blueprint do Render.com: app + servidor de salas no mesmo endereço HTTPS.
+services:
+  - type: web
+    name: presidente
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
