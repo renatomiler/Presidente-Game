@@ -92,3 +92,7 @@ npm test             # regras, IA (192 partidas simuladas + 120 mistas) e multip
 npm run test:e2e     # navegador: partida completa pela interface, layouts de iPhone, offline, 2 navegadores
 ```
 Os testes de navegador usam o Chromium do Playwright e gravam capturas de tela em `test-output/`.
+
+## Outro projeto neste repositório
+
+**Jurídico Fácil** (gestão de escritório de advocacia, PWA + servidor Node) fica na pasta [`juridico-facil/`](juridico-facil/README.md).
